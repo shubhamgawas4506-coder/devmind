@@ -79,13 +79,22 @@
 
         <div class="app-main">
             <header class="topbar">
-                <div class="breadcrumbs">
-                    <button id="mobile-menu" class="icon-button"
+                <a class="dm-mobile-brand"
+                   href="/workspace"
+                   aria-label="DevMind workspace">
+                    <img src="/assets/icons/devmind.svg"
+                         alt="" width="30" height="30">
+                    <span>DevMind</span>
+                </a>
+                <button id="mobile-menu" class="icon-button"
                             aria-label="Open navigation"
                             aria-controls="sidebar"
                             aria-expanded="false">
                         <span data-icon="menu"></span>
                     </button>
+
+                <div class="breadcrumbs">
+
                     <span class="breadcrumb-root">Workspace</span>
                     <span class="breadcrumb-divider">/</span>
                     <strong id="breadcrumb-page">Overview</strong>
