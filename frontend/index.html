@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="DevMind - AI software reliability and engineering intelligence.">
+    <meta name="theme-color" content="#09090b">
+    <title>DevMind - Engineering Intelligence</title>
+    <link rel="stylesheet" href="/css/design.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/signature.css">
+    <link rel="stylesheet" href="/css/editorial.css">
+    <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+    <header class="landing-header">
+        <nav class="landing-nav" aria-label="Main navigation">
+            <a href="/" class="brand">
+                <svg class="brand-mark signature-mark"
+     viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 5 98 30 50 56 2 30Z"/>
+    <path d="M2 50 11 45 50 66 89 45 98 50 50 76Z"/>
+    <path d="M2 69 11 64 50 85 89 64 98 69 50 95Z"/>
+</svg>
+                devmind.
+            </a>
+
+            <div class="nav-links" id="dm-landing-links">
+                <a href="#platform">Platform</a>
+                <a href="#intelligence">Intelligence</a>
+                <a href="#architecture">Architecture</a>
+                <a href="/docs">API Docs</a>
+            </div>
+
+            
+            <div class="nav-actions">
+                <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+                    <span data-icon="sun"></span>
+                </button>
+                <a class="dm-landing-login" href="/auth?mode=login"
+                   data-guest-action>Log in</a>
+                <a class="button button-primary button-small dm-landing-signup"
+                   href="/auth?mode=register" data-entry-action>
+                    <span data-entry-label>Sign up</span>
+                    <span data-icon="arrow"></span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="signature-hero" id="signature-hero">
+
+    <div class="signature-grid" aria-hidden="true"></div>
+    <div class="signature-ambient" aria-hidden="true"></div>
+
+    <div class="signature-copy">
+
+        <div class="signature-kicker">
+            <span class="signal-dot"></span>
+            THE ENGINEERING INTELLIGENCE PLATFORM
+        </div>
+
+        <h1>
+        <span class="headline-heavy">Build better.</span>
+        <span class="headline-editorial">Think deeper.</span>
+    </h1>
+
+        
+    <p class="signature-description">
+        Understand your code, investigate complex failures,
+        and engineer what comes next.
+        One intelligent workspace for modern software teams.
+    </p>
+    
+
+        
+    
+    
+    
+    <div class="signature-actions">
+            <a class="button button-primary signature-cta"
+               href="/auth?mode=register" data-entry-action>
+                <span data-entry-label>Get started</span>
+                <span data-icon="arrow"></span>
+            </a>
+
+            <a class="button signature-secondary"
+               href="/auth?mode=login" data-guest-action>
+                Log in
+            </a>
+
+            <a class="button signature-secondary"
+               href="#platform">
+                Discover DevMind
+            </a>
+        </div>
+
+        
+<div class="studio-trust">
+    <span class="studio-trust-label">
+        DESIGNED FOR MULTI-MODEL INTELLIGENCE
+    </span>
+    <div class="studio-trust-brands">
+        <span>
+            <img src="/assets/icons/gemini.svg"
+                 alt="" width="19" height="19">
+            Gemini
+        </span>
+        <span>
+            <img src="/assets/icons/mistral.svg"
+                 alt="" width="19" height="19">
+            Mistral AI
+        </span>
+        <span>
+            <img src="/assets/icons/ollama.svg"
+                 alt="" width="19" height="19"
+                 class="ollama-brand">
+            Ollama
+        </span>
+    
+                <span class="dm-provider-brand">
+                    <img src="/assets/icons/openai.svg"
+                         class="dm-brand-openai"
+                         alt=""
+                         width="22"
+                         height="22">
+                    OpenAI
+                </span>
+
+                <span class="dm-provider-brand">
+                    <img src="/assets/icons/huggingface.svg"
+                         class="dm-brand-huggingface"
+                         alt=""
+                         width="22"
+                         height="22">
+                    Hugging Face
+                </span>
+
+                <span class="dm-provider-brand">
+                    <img src="/assets/icons/groq.svg"
+                         class="dm-brand-groq"
+                         alt=""
+                         width="22"
+                         height="22">
+                    Groq
+                </span>
+</div>
+</div>
+
+<div class="signature-health">
+            <span class="status-dot" id="indicator"></span>
+            <span id="system-status" aria-live="polite">
+                Checking system availability
+            </span>
+        </div>
+
+    </div>
+
+    <div class="signature-visual" aria-hidden="true">
+
+        <div class="visual-coordinate coordinate-top">
+            DEVMIND // CORE
+        </div>
+
+        <div class="visual-coordinate coordinate-bottom">
+            ENGINEERING LAYERS / 001
+        </div>
+
+        <div class="orbit-system">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="orbit orbit-four"></div>
+        </div>
+
+        <div class="layer-object" id="layer-object">
+
+            <div class="layer layer-top">
+                <div class="layer-shine"></div>
+                <div class="layer-pattern"></div>
+            </div>
+
+            <div class="layer layer-middle">
+                <div class="layer-shine"></div>
+            </div>
+
+            <div class="layer layer-bottom">
+                <div class="layer-shine"></div>
+            </div>
+
+        </div>
+
+        <div class="visual-label label-source">
+            <span>01</span>
+            SOURCE CODE
+        </div>
+
+        <div class="visual-label label-analysis">
+            <span>02</span>
+            STATIC ANALYSIS
+        </div>
+
+        <div class="visual-label label-ai">
+            <span>03</span>
+            AI REASONING
+        </div>
+
+        <div class="visual-code">
+            <div class="visual-code-header">
+                <span data-icon="terminal"></span>
+                engine.py
+                <span>ILLUSTRATION</span>
+            </div>
+
+            <pre><span class="code-muted"># Engineering pipeline</span>
+<span class="code-keyword">async def</span> analyze(repo):
+    context = inspect(repo)
+    findings = review(context)
+    <span class="code-keyword">return</span> findings</pre>
+        </div>
+
+        <div class="visual-scan"></div>
+
+    </div>
+
+    <div class="signature-strip">
+        <div><span>01</span> REPOSITORY INTELLIGENCE</div>
+        <div><span>02</span> SOFTWARE RELIABILITY</div>
+        <div><span>03</span> AI ENGINEERING</div>
+    </div>
+
+</section>
+
+<section id="platform" class="landing-section">
+            <div class="section-heading">
+                <div class="eyebrow">01 / The platform</div>
+                <h2>One workspace.<br>Every engineering workflow.</h2>
+                <p>Integrated engineering capabilities, built on a modular foundation.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span data-icon="code"></span>
+                    <h3>Intelligent code review</h3>
+                    <p>Evidence-based findings, maintainability insights and security analysis.</p>
+                    <small>Available in V1</small>
+                </article>
+                <article class="feature-card">
+                    <span data-icon="bug"></span>
+                    <h3>AI-assisted debugging</h3>
+                    <p>Investigate errors, explore possible causes and generate reviewable patches.</p>
+                    <small>Available in V1</small>
+                </article>
+                <article class="feature-card">
+                    <span data-icon="folder"></span>
+                    <h3>Repository intelligence</h3>
+                    <p>Understand code structure, dependencies and repository context.</p>
+                    <small>Available in V1</small>
+                </article>
+                <article class="feature-card">
+                    <span data-icon="shield"></span>
+                    <h3>Security analysis</h3>
+                    <p>Identify insecure patterns and prioritize actionable findings.</p>
+                    <small>Available in V1</small>
+                </article>
+                <article class="feature-card">
+                    <span data-icon="book"></span>
+                    <h3>Engineering documentation</h3>
+                    <p>Extract Python documentation and preserve private engineering knowledge.</p>
+                    <small>Available in V1</small>
+                </article>
+                <article class="feature-card">
+                    <span data-icon="activity"></span>
+                    <h3>Reliability monitoring</h3>
+                    <p>Understand application failures, trends and operational signals.</p>
+                    <small>Available in V1</small>
+                </article>
+            </div>
+        </section>
+
+        <section id="intelligence"
+         class="landing-section signature-intelligence">
+
+    <div class="section-heading">
+        <div class="eyebrow">02 / Intelligence infrastructure</div>
+        <h2>Different minds.<br>One engineering system.</h2>
+        <p>
+            Designed around a provider-independent AI gateway.
+            Choose cloud reasoning or optional local inference.
+        </p>
+    </div>
+
+    <div class="signature-provider-grid dm-six-provider-grid">
+
+        <article class="signature-provider gemini-card">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/gemini.svg"
+                         alt="Gemini" loading="lazy"
+                         data-brand-image>
+                    <span hidden>G</span>
+                </div>
+                <span class="tag">Cloud</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>Gemini</h3>
+                <p>
+                    Optional cloud reasoning and
+                    repository-aware engineering assistance.
+                </p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+        <article class="signature-provider mistral-card">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/mistral.svg"
+                         alt="Mistral AI" loading="lazy"
+                         data-brand-image>
+                    <span hidden>M</span>
+                </div>
+                <span class="tag">Cloud</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>Mistral AI</h3>
+                <p>
+                    Optional alternative model inference
+                    for code understanding and analysis.
+                </p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+        <article class="signature-provider ollama-card">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/ollama.svg"
+                         alt="Ollama" class="ollama-brand" loading="lazy"
+                         data-brand-image>
+                    <span hidden>O</span>
+                </div>
+                <span class="tag">Local</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>Ollama</h3>
+                <p>
+                    Optional local model inference
+                    with hardware-aware configuration.
+                </p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+<article class="signature-provider gemini-card dm-extra-provider dm-provider-openai">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/openai.svg"
+                         alt="OpenAI" loading="lazy"
+                         data-brand-image>
+                    <span hidden>G</span>
+                </div>
+                <span class="tag">Via Groq</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>OpenAI</h3>
+                <p>Open-weight GPT-OSS models for advanced reasoning and engineering assistance.</p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+<article class="signature-provider gemini-card dm-extra-provider dm-provider-huggingface">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/huggingface.svg"
+                         alt="Hugging Face" loading="lazy"
+                         data-brand-image>
+                    <span hidden>G</span>
+                </div>
+                <span class="tag">Local / Hub</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>Hugging Face</h3>
+                <p>Open-source embedding models for semantic search, repository retrieval and contextual intelligence.</p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+<article class="signature-provider gemini-card dm-extra-provider dm-provider-groq">
+            <div class="provider-card-top">
+                <div class="signature-provider-logo">
+                    <img src="/assets/icons/groq.svg"
+                         alt="Groq" loading="lazy"
+                         data-brand-image>
+                    <span hidden>G</span>
+                </div>
+                <span class="tag">Cloud</span>
+            </div>
+
+            <div class="provider-card-content">
+                <h3>Groq</h3>
+                <p>High-speed cloud inference for responsive code analysis, debugging and engineering assistance.</p>
+            </div>
+
+            <div class="provider-card-bottom">
+                <span class="status-dot"></span>
+                Configuration dependent
+            </div>
+        </article>
+
+    </div>
+
+    <div class="gateway-diagram">
+
+        <div class="gateway-node">
+            <span data-icon="code"></span>
+            Repository context
+        </div>
+
+        <div class="gateway-connection"></div>
+
+        <div class="gateway-node gateway-core">
+            <img src="/assets/icons/devmind.svg" alt="">
+            <strong>DevMind AI Gateway</strong>
+            <small>Provider-independent infrastructure</small>
+        </div>
+
+        <div class="gateway-connection"></div>
+
+        <div class="gateway-node">
+            <span data-icon="cpu"></span>
+            Model inference
+        </div>
+
+    </div>
+
+</section>
+
+<section id="architecture" class="landing-section">
+            <div class="section-heading">
+                <div class="eyebrow">03 / Architecture</div>
+                <h2>Engineered with intention.</h2>
+                <p>A lightweight frontend, modular Python backend and provider-independent AI infrastructure.</p>
+            </div>
+
+            <div class="architecture-flow">
+                <div>HTML / CSS / JavaScript</div>
+                <span data-icon="arrow"></span>
+                <div>FastAPI</div>
+                <span data-icon="arrow"></span>
+                <div>AI Gateway</div>
+            </div>
+        </section>
+
+        <section class="landing-cta">
+            <h2>Meet your engineering workspace.</h2>
+            <p>Your code, your knowledge and your engineering tools in one workspace.</p>
+            <a href="/auth?mode=register" class="button button-primary"
+               data-entry-action>
+                <span data-entry-label>Create your account</span>
+                <span data-icon="arrow"></span>
+            </a>
+        </section>
+    </main>
+
+    
+<section class="studio-final" id="studio-final">
+    <div class="studio-final-grid" aria-hidden="true"></div>
+
+    <div class="studio-final-content">
+        <span class="studio-final-kicker">
+            THE NEXT LAYER OF SOFTWARE ENGINEERING
+        </span>
+
+        <h2>
+            Engineering,<br>
+            <em>reimagined.</em>
+        </h2>
+
+        <p>
+            A workspace designed to bring software,
+            intelligence and engineering together.
+        </p>
+
+        <a href="/auth?mode=register" class="studio-final-button"
+           data-entry-action>
+            <span data-entry-label>Get started with DevMind</span>
+            <span aria-hidden="true">&#8599;</span>
+        </a>
+    </div>
+
+    <img class="studio-final-logo"
+         src="/assets/icons/devmind.svg"
+         alt="" loading="lazy">
+</section>
+<footer class="landing-footer">
+        <a href="/" class="brand">devmind.</a>
+        <span>DevMind V1.0.0 / Development preview</span>
+        <span>Created by Shubham Gawas</span>
+    </footer>
+
+    <script type="module" src="/js/landing.js"></script>
+    <script type="module" src="/js/signature.js"></script>
+    <script type="module" src="/js/studio.js"></script>
+</body>
+</html>

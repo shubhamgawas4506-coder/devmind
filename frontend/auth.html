@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Account | DevMind</title>
+    <link rel="icon" href="/assets/icons/favicon.svg">
+    <link rel="stylesheet" href="/css/design.css">
+    <link rel="stylesheet" href="/css/editorial.css">
+    <link rel="stylesheet" href="/css/account.css">
+</head>
+<body class="dm-auth-body">
+    <main class="dm-auth-layout">
+        <section class="dm-auth-brand">
+            <a href="/" class="dm-brand">
+                <img src="/assets/icons/devmind.svg" alt="">
+                devmind.
+            </a>
+            <div class="dm-brand-copy">
+                <span class="dm-kicker">ENGINEERING INTELLIGENCE / V1</span>
+                <h1>Build better.<br><em>Think deeper.</em></h1>
+                <p>Your code. Your team. Your engineering intelligence.</p>
+            </div>
+            <div class="dm-brand-footer">
+                Designed for modern software engineering.
+            </div>
+        </section>
+
+        <section class="dm-auth-main">
+            <div class="dm-auth-top">
+                <a href="/">Back to website</a>
+                <button type="button" id="dm-theme">Switch theme</button>
+            </div>
+
+            <div class="dm-auth-card">
+                <span class="dm-kicker">YOUR ENGINEERING WORKSPACE</span>
+                <h2 id="dm-auth-title">Welcome back.</h2>
+                <p id="dm-auth-description">
+                    Sign in to your DevMind account.
+                </p>
+
+                <form id="dm-auth-form" class="dm-form">
+                    <label id="dm-name-label" hidden>
+                        Full name
+                        <input id="dm-name" autocomplete="name"
+                               minlength="2" maxlength="100">
+                    </label>
+
+                    <label>
+                        Email address
+                        <input id="dm-email" type="email"
+                               autocomplete="email" required>
+                    </label>
+
+                    <label>
+                        Password
+                        <span class="dm-password-wrap">
+                            <input id="dm-password" type="password"
+                                   autocomplete="current-password"
+                                   maxlength="128" required>
+                            <button type="button" id="dm-show-password"
+                                    aria-label="Show password">Show</button>
+                        </span>
+                    </label>
+
+                    <small id="dm-password-hint" hidden>
+                        Use at least 12 characters.
+                    </small>
+
+                    <p id="dm-auth-success" class="dm-success"
+                       role="status" hidden></p>
+
+                    <p id="dm-auth-error" class="dm-error"
+                       role="alert" hidden></p>
+
+                    <button class="dm-primary" id="dm-auth-submit"
+                            type="submit">Sign in</button>
+                </form>
+
+                <div class="dm-auth-switch">
+                    <span id="dm-switch-label">New to DevMind?</span>
+                    <button type="button" id="dm-switch">
+                        Create an account
+                    </button>
+                </div>
+
+                <p class="dm-auth-note">
+                    Your session is protected by secure authentication
+                    controls and server-side access permissions.
+                </p>
+            </div>
+
+            <footer class="dm-auth-footer">
+                DevMind V1 / Created by Shubham Gawas
+            </footer>
+        </section>
+    </main>
+    <script type="module" src="/js/account.js"></script>
+</body>
+</html>

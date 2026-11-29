@@ -1,0 +1,301 @@
+.dk-heading { margin-bottom: 24px; }
+.dk-heading small {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.dk-heading h1 { margin: 8px 0; font-size: clamp(24px, 4vw, 36px); }
+.dk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+}
+.dk-results, .dk-list {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+.dk-panel, .dk-record {
+    min-width: 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+.dk-record { background: var(--surface-2); }
+.dk-panel h2 { font-size: 19px; margin: 0 0 14px; }
+.dk-record h3 { font-size: 16px; margin: 10px 0; }
+.dk-muted { color: var(--muted); font-size: 13px; }
+.dk-warning, .dk-error { color: var(--warning); font-size: 13px; }
+.dk-content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    font-size: 14px;
+}
+.dk-input {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    font: inherit;
+}
+.dk-toolbar input { flex: 1 1 220px; }
+.dk-toolbar select { max-width: 100%; }
+.dk-button, .dk-primary {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.dk-primary {
+    background: #b9f567;
+    color: #111;
+    border-color: transparent;
+    font-weight: 600;
+}
+.dk-button:disabled, .dk-primary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.dk-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.dk-metric {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+.dk-metric small { color: var(--muted); display: block; }
+.dk-metric strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 27px;
+    font-weight: 500;
+}
+.dk-code {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+}
+.dk-category {
+    color: #b9f567;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.dk-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: 90dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: auto;
+}
+.dk-dialog::backdrop {
+    background: rgba(0, 0, 0, .7);
+    backdrop-filter: blur(6px);
+}
+.dk-form, .dk-field { display: grid; gap: 10px; }
+.dk-form { gap: 16px; }
+.dk-field { font-size: 13px; }
+.dk-field textarea { resize: vertical; width: 100%; }
+.dk-field .dk-input { width: 100%; }
+@media (max-width: 700px) {
+    .dk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dk-panel, .dk-record { padding: 14px; }
+    .dk-toolbar select { width: 100%; }
+    .dk-metric { padding: 12px; }
+    .dk-metric strong { font-size: 23px; }
+}
+
+
+/* Premium destructive-action confirmation */
+
+.dk-delete-dialog {
+    width: min(440px, calc(100vw - 32px));
+    padding: 26px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 24px 90px rgba(0, 0, 0, .48);
+}
+
+.dk-delete-dialog[open] {
+    animation: dk-delete-enter 180ms cubic-bezier(.2,.8,.2,1);
+}
+
+.dk-delete-dialog::backdrop {
+    background: rgba(0, 0, 0, .68);
+    backdrop-filter: blur(8px);
+}
+
+.dk-delete-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.dk-delete-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #f87171;
+    background: rgba(239, 68, 68, .12);
+    border: 1px solid rgba(239, 68, 68, .16);
+    border-radius: 13px;
+}
+
+.dk-delete-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font: inherit;
+}
+
+.dk-delete-close:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.dk-delete-eyebrow {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    margin-bottom: 10px;
+}
+
+.dk-delete-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.dk-delete-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.dk-delete-preview {
+    display: grid;
+    gap: 7px;
+    padding: 14px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.dk-delete-category {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.dk-delete-preview strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dk-delete-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+.dk-delete-actions button {
+    min-height: 44px;
+    border-radius: 9px;
+    transition: background 150ms, transform 150ms;
+}
+
+.dk-delete-danger {
+    border: 1px solid transparent;
+    background: #dc2626;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dk-delete-danger:hover {
+    background: #b91c1c;
+}
+
+.dk-delete-actions button:active {
+    transform: scale(.98);
+}
+
+.dk-delete-dialog button:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 3px;
+}
+
+@keyframes dk-delete-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .dk-delete-dialog {
+        padding: 20px;
+        border-radius: 16px;
+    }
+    .dk-delete-dialog h2 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dk-delete-dialog[open] {
+        animation: none;
+    }
+    .dk-delete-actions button {
+        transition: none;
+    }
+}

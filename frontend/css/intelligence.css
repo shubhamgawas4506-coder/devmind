@@ -1,0 +1,392 @@
+.di-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.di-select {
+    min-width: 140px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+}
+
+.di-message {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 14px 0;
+}
+
+.di-results {
+    display: grid;
+    gap: 18px;
+}
+
+.di-panel {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    overflow-wrap: anywhere;
+}
+
+.di-panel h2 {
+    font-size: 17px;
+    margin: 0 0 16px;
+}
+
+.di-panel h3 {
+    font-size: 14px;
+    margin: 14px 0 8px;
+}
+
+.di-panel p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 8px 0;
+}
+
+.di-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.di-metric {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.di-metric small {
+    color: var(--muted);
+    display: block;
+    font-size: 12px;
+}
+
+.di-metric strong {
+    display: block;
+    font-size: clamp(18px, 2vw, 30px);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.di-panel progress {
+    width: 100%;
+    height: 8px;
+    accent-color: #9ed650;
+}
+
+.di-muted {
+    color: var(--muted);
+}
+
+.di-warning {
+    color: var(--warning);
+}
+
+.di-list {
+    display: grid;
+    gap: 10px;
+    max-height: 650px;
+    overflow: auto;
+}
+
+.di-finding {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-2);
+}
+
+.di-finding code {
+    font-family: var(--mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.di-severity {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--muted);
+}
+
+.di-dependencies {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: start;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.di-dependency-column {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.di-dependency-column button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.di-central {
+    padding: 20px;
+    border: 1px solid #9ed650;
+    border-radius: 10px;
+    text-align: center;
+    align-self: center;
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.di-cycle {
+    padding: 10px;
+    background: var(--surface-2);
+    border-radius: 6px;
+}
+
+@media (max-width: 1000px) {
+    .di-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .di-panel {
+        padding: 15px;
+    }
+
+    .di-dependencies {
+        grid-template-columns: 1fr;
+    }
+
+    .di-toolbar > * {
+        width: 100%;
+    }
+}
+
+
+/* Phase 6.7.3: bounded dependency visualization */
+
+.di-graph {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 16px 0;
+    min-width: 0;
+    background: var(--surface);
+}
+
+.di-graph-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.di-graph-viewport {
+    overflow: auto;
+    max-height: 540px;
+    min-height: 220px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 18px 18px;
+    overscroll-behavior: contain;
+}
+
+.di-graph-viewport svg {
+    display: block;
+    max-width: none;
+    color: var(--muted);
+}
+
+.di-graph-edge {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    opacity: .8;
+}
+
+.di-graph-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.di-graph-node rect {
+    fill: var(--surface-2);
+    stroke: var(--border-hover);
+    stroke-width: 1.5;
+}
+
+.di-graph-node text {
+    fill: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.di-graph-node.is-selected rect {
+    stroke: #9ed650;
+    stroke-width: 2.5;
+}
+
+.di-graph-node.is-cyclic rect {
+    stroke: var(--warning);
+    stroke-dasharray: 5 3;
+}
+
+.di-graph-node:hover rect,
+.di-graph-node:focus rect {
+    stroke: var(--text);
+    stroke-width: 2.5;
+}
+
+.di-distribution {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 22px;
+}
+
+.di-distribution-row {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.di-distribution-row strong {
+    text-align: right;
+}
+
+.di-distribution-track {
+    height: 8px;
+    background: var(--surface-3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.di-distribution-bar {
+    height: 100%;
+    border-radius: inherit;
+}
+
+.di-distribution-bar.high {
+    background: var(--danger);
+}
+
+.di-distribution-bar.medium {
+    background: var(--warning);
+}
+
+.di-distribution-bar.low {
+    background: var(--muted);
+}
+
+.di-finding[data-severity="high"] {
+    border-left: 3px solid var(--danger);
+}
+
+.di-finding[data-severity="medium"] {
+    border-left: 3px solid var(--warning);
+}
+
+.di-finding[data-severity="low"] {
+    border-left: 3px solid var(--muted);
+}
+
+.di-visualization,
+.di-panel {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .di-graph {
+        padding: 10px;
+    }
+
+    .di-graph-viewport {
+        max-height: 400px;
+    }
+}
+
+
+/* Symbol intelligence explorer */
+
+.di-symbol-results {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.di-symbol-selected,
+.di-symbol-edge {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-2);
+    overflow-wrap: anywhere;
+}
+
+.di-symbol-selected strong {
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.di-symbol-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.di-symbol-column {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.di-symbol-column h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.di-symbol-edge {
+    display: grid;
+    gap: 8px;
+}
+
+.di-symbol-edge button {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.di-symbol-edge small {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .di-symbol-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

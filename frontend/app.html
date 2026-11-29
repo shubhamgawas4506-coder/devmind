@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-dm-auth="pending">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Workspace | DevMind</title>
+    <link rel="stylesheet" href="/css/design.css">
+    <link rel="stylesheet" href="/css/workspace.css">
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/signature.css">
+    <link rel="stylesheet" href="/css/editorial.css">
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/account.css">
+    <link rel="stylesheet" href="/css/repositories.css">
+    <link rel="stylesheet" href="/css/intelligence.css">
+    <link rel="stylesheet" href="/css/review.css">
+    <link rel="stylesheet" href="/css/assistant.css">
+    <link rel="stylesheet" href="/css/ai-studio.css">
+<link rel="stylesheet" href="/css/architecture.css">
+<link rel="stylesheet" href="/css/knowledge-tools.css">
+    <link rel="stylesheet" href="/css/engineering-suite.css">
+    <link rel="stylesheet" href="/css/github-explorer.css">
+    <link rel="stylesheet" href="/css/monitoring.css">
+</head>
+<body>
+    <div id="dm-session-gate" class="dm-session-gate">
+        <img src="/assets/icons/devmind.svg" alt="">
+        <p id="dm-session-message" role="status">
+            Verifying your DevMind session...
+        </p>
+        <button id="dm-session-retry" class="dm-secondary" hidden>
+            Try again
+        </button>
+        <a href="/auth">Sign in</a>
+    </div>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Workspace sidebar">
+            <div class="sidebar-brand">
+                <a href="/" class="brand">
+                    <svg class="brand-mark signature-mark"
+     viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 5 98 30 50 56 2 30Z"/>
+    <path d="M2 50 11 45 50 66 89 45 98 50 50 76Z"/>
+    <path d="M2 69 11 64 50 85 89 64 98 69 50 95Z"/>
+</svg>
+                    devmind.
+                </a>
+                <span class="tag">V1</span>
+            </div>
+
+            <div class="dm-workspace-controls">
+        <label for="dm-workspace-select" class="dm-kicker">
+            ACTIVE WORKSPACE
+        </label>
+        <select id="dm-workspace-select"
+                class="dm-workspace-select"
+                aria-label="Select workspace"></select>
+        <small id="dm-workspace-role">Loading...</small>
+        <button id="dm-manage-workspaces" class="dm-secondary">
+            Manage workspaces
+        </button>
+    </div>
+
+            <nav id="navigation" class="sidebar-nav" aria-label="Workspace navigation"></nav>
+
+            <div class="sidebar-footer">
+                <div class="status-label">
+                    <span class="status-dot" id="sidebar-status"></span>
+                    <span id="sidebar-status-text">Checking backend</span>
+                </div>
+                <a href="/" class="footer-link">Back to website</a>
+                <small>DevMind / 1.0.0</small>
+            </div>
+        </aside>
+
+        <button id="mobile-backdrop" class="mobile-backdrop"
+                aria-label="Close navigation" hidden></button>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div class="breadcrumbs">
+                    <button id="mobile-menu" class="icon-button"
+                            aria-label="Open navigation"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        <span data-icon="menu"></span>
+                    </button>
+                    <span class="breadcrumb-root">Workspace</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong id="breadcrumb-page">Overview</strong>
+                </div>
+
+                <div class="topbar-actions">
+        <button id="dm-account-button" class="dm-secondary">
+            Account
+        </button>
+                    <button id="command-trigger" class="search-trigger">
+                        <span data-icon="search"></span>
+                        <span class="search-text">Search anything</span>
+                        <kbd>Ctrl K</kbd>
+                    </button>
+                    <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+                        <span data-icon="sun"></span>
+                    </button>
+                    <a href="/docs" class="icon-button" aria-label="API documentation">
+                        <span data-icon="book"></span>
+                    </a>
+                </div>
+            </header>
+
+            <main id="page-content" class="page-content" tabindex="-1"></main>
+
+            <footer class="app-footer">
+                <span>DevMind V1 / Development preview</span>
+                <span>Created by Shubham Gawas</span>
+            </footer>
+        </div>
+    </div>
+
+    <dialog id="command-dialog" class="command-dialog">
+        <div class="command-input-wrap">
+            <span data-icon="search"></span>
+            <input id="command-input" type="search"
+                   placeholder="Search workspace modules..."
+                   aria-label="Search workspace modules"
+                   autocomplete="off">
+            <button id="command-close" class="icon-button" aria-label="Close search">
+                <span data-icon="close"></span>
+            </button>
+        </div>
+        <div id="command-results" class="command-results"></div>
+        <div class="command-footer">
+            <span>Navigate to a workspace module</span>
+            <kbd>Esc</kbd>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/js/workspace.js"></script>
+    <script type="module" src="/js/studio.js"></script>
+
+<dialog id="dm-account-dialog" class="dm-account-dialog">
+    <div class="dm-dialog-heading">
+        <h2>Workspace settings</h2>
+        <button id="dm-dialog-close" class="dm-secondary">
+            Close
+        </button>
+    </div>
+
+    <p id="dm-workspace-error" class="dm-error"
+       role="alert" hidden></p>
+
+    <section>
+        <h3>Your account</h3>
+        <strong id="dm-account-name"></strong>
+        <p id="dm-account-email"></p>
+        <button id="dm-logout" class="dm-secondary">Sign out</button>
+    </section>
+
+    <section>
+        <h3>Create workspace</h3>
+        <form id="dm-create-form" class="dm-form">
+            <label>
+                Workspace name
+                <input id="dm-create-name" required
+                       minlength="2" maxlength="120">
+            </label>
+            <label>
+                Description
+                <textarea id="dm-create-description"
+                          maxlength="2000" rows="2"></textarea>
+            </label>
+            <button class="dm-primary" type="submit">
+                Create workspace
+            </button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Current workspace</h3>
+        <p id="dm-current-workspace"></p>
+
+        <div id="dm-edit-section" hidden>
+            <form id="dm-edit-form" class="dm-form">
+                <label>
+                    Name
+                    <input id="dm-edit-name" required
+                           minlength="2" maxlength="120">
+                </label>
+                <label>
+                    Description
+                    <textarea id="dm-edit-description"
+                              maxlength="2000" rows="3"></textarea>
+                </label>
+                <button class="dm-primary" type="submit">
+                    Save changes
+                </button>
+            </form>
+        </div>
+
+        <button id="dm-delete-workspace" class="dm-danger" hidden>
+            Delete workspace
+        </button>
+    </section>
+
+    <section id="dm-team-section" hidden>
+        <h3>Team members</h3>
+        <div id="dm-members"></div>
+
+        <form id="dm-add-member-form" class="dm-form">
+            <label>
+                Registered user email
+                <input id="dm-member-email" type="email" required>
+            </label>
+            <label>
+                Permission
+                <select id="dm-add-role"></select>
+            </label>
+            <button class="dm-primary" type="submit">
+                Add member
+            </button>
+        </form>
+    </section>
+</dialog>
+
+<script type="module" src="/js/workspace-account.js"></script>
+
+</body>
+</html>
