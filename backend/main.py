@@ -102,6 +102,32 @@ def create_app() -> FastAPI:
             else "Request could not be completed"
         )
 
+        safe_github_errors = {
+            "Invalid GitHub URL",
+            "Only HTTPS GitHub repository URLs are supported",
+            "Expected a GitHub repository URL",
+            "Invalid GitHub repository name",
+            "Invalid branch name",
+            "GitHub credentials are invalid",
+            "GitHub access denied or rate limit reached",
+            "Repository or branch not found",
+            "GitHub request failed",
+            "Unsafe GitHub download redirect",
+            "Invalid archive size",
+            "GitHub archive exceeds size limit",
+            "Unsupported archive transfer encoding",
+            "Unable to communicate with GitHub",
+            "Invalid GitHub repository response",
+        }
+
+        if (
+            exc.status_code == 422
+            and request.url.path.endswith("/repositories/import/github")
+            and isinstance(exc.detail, str)
+            and exc.detail in safe_github_errors
+        ):
+            message = exc.detail
+
         return JSONResponse(
             status_code=exc.status_code,
             headers=exc.headers,
