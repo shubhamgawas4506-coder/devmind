@@ -99,11 +99,37 @@ def account(token):
     }
 
 
+def public_repository_token(owner, repository, token):
+    """Use server credentials only for verified public repositories."""
+    import os
+
+    if token:
+        return token
+
+    public_token = os.getenv("GITHUB_PUBLIC_TOKEN", "").strip()
+
+    if not public_token:
+        return None
+
+    metadata, _ = github_get(f"/repos/{owner}/{repository}", public_token)
+
+    if (
+        not isinstance(metadata, dict)
+        or metadata.get("private") is not False
+        or metadata.get("visibility", "public") != "public"
+    ):
+        raise GitHubImportError("Private repositories require your own access token")
+
+    return public_token
+
+
 def explore(url, resource, token=None, page=1):
     owner, repository = parse_repository_url(url)
 
     if resource not in RESOURCES:
         raise GitHubImportError("Unsupported GitHub resource")
+
+    token = public_repository_token(owner, repository, token)
 
     path = f"/repos/{owner}/{repository}" + RESOURCES[resource]
 
@@ -198,6 +224,7 @@ def inspect_github(
     url, resource, token=None, page=1, number=None, base=None, head=None
 ):
     owner, repository = parse_repository_url(url)
+    token = public_repository_token(owner, repository, token)
     prefix = f"/repos/{owner}/{repository}"
 
     if resource in {"pull_detail", "pull_files", "issue_detail"}:
