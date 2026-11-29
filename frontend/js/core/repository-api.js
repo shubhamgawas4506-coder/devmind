@@ -61,11 +61,25 @@ async function request(path, method = "GET", payload) {
             429: "Too many requests. Try again later."
         };
 
-        throw new AccountError(
-            response.status,
-            messages[response.status] ||
-                "The repository request failed."
-        );
+        let message = messages[response.status] ||
+            "The repository request failed.";
+
+        if (response.status === 422) {
+            try {
+                const payload = await response.json();
+                const detail = payload?.error?.message;
+
+                if (typeof detail === "string" &&
+                    detail.length <= 300 &&
+                    detail !== "Request could not be completed") {
+                    message = detail;
+                }
+            } catch {
+                // Preserve the safe fallback message.
+            }
+        }
+
+        throw new AccountError(response.status, message);
     }
 
     return response.json();

@@ -62,9 +62,17 @@ def import_github(
             token,
         )
     except GitHubImportError as exc:
+        from backend.core.logging import get_logger
+
+        reason = str(exc)
+
+        get_logger("github_import").warning(
+            "GitHub import rejected: %s", reason
+        )
+
         raise HTTPException(
             status_code=422,
-            detail=str(exc),
+            detail=reason,
         ) from None
 
     require_workspace(
