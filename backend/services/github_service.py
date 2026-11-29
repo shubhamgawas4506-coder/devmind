@@ -163,8 +163,14 @@ def fetch_repository(
         "Accept-Encoding": "identity",
     }
 
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+    import os
+
+    public_token = os.getenv("GITHUB_PUBLIC_TOKEN", "").strip()
+    using_public_token = not token and bool(public_token)
+    effective_token = token or public_token
+
+    if effective_token:
+        headers["Authorization"] = f"Bearer {effective_token}"
 
     api_url = f"https://api.github.com/repos/{owner}/{repository}"
 
@@ -179,6 +185,14 @@ def fetch_repository(
             check_response(response)
 
             metadata = response.json()
+
+            if using_public_token and (
+                metadata.get("private") is not False
+                or metadata.get("visibility", "public") != "public"
+            ):
+                raise GitHubImportError(
+                    "Private repositories require your own access token"
+                )
 
             selected_branch = validate_branch(
                 branch or metadata.get("default_branch", "")
