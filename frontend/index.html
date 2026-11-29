@@ -7,11 +7,12 @@
     <meta name="theme-color" content="#09090b">
     <title>DevMind - Engineering Intelligence</title>
     <link rel="stylesheet" href="/css/design.css">
-    <link rel="stylesheet" href="/css/landing.css">
+
     <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/signature.css">
     <link rel="stylesheet" href="/css/editorial.css">
     <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/landing.css?v=20261130034313">
 </head>
 <body>
     <header class="landing-header">
@@ -33,7 +34,7 @@
                 <a href="/docs">API Docs</a>
             </div>
 
-            
+
             <div class="nav-actions">
                 <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
                     <span data-icon="sun"></span>
@@ -47,7 +48,49 @@
                 </a>
             </div>
         </nav>
-    </header>
+
+<!-- DM MOBILE START -->
+<div class="dm-landing-mobile">
+    <div class="dm-landing-mobile-row">
+        <a href="/" class="brand">
+                <svg class="brand-mark signature-mark"
+     viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 5 98 30 50 56 2 30Z"/>
+    <path d="M2 50 11 45 50 66 89 45 98 50 50 76Z"/>
+    <path d="M2 69 11 64 50 85 89 64 98 69 50 95Z"/>
+</svg>
+                devmind.
+            </a>
+        <details class="dm-landing-menu">
+            <summary aria-label="Navigation menu">
+                <svg viewBox="0 0 24 24"
+                     width="24" height="24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </summary>
+
+            <nav class="dm-landing-dropdown"
+                 aria-label="Mobile navigation">
+                <a href="#platform">Platform</a>
+                <a href="#intelligence">Intelligence</a>
+                <a href="#architecture">Architecture</a>
+                <a href="/docs">API Docs</a>
+                <a href="/workspace"
+                   class="dm-mobile-workspace">
+                    Open workspace
+                </a>
+            </nav>
+        </details>
+    </div>
+</div>
+<!-- DM MOBILE END -->
+
+</header>
 
     <main>
         <section class="signature-hero" id="signature-hero">
@@ -67,18 +110,18 @@
         <span class="headline-editorial">Think deeper.</span>
     </h1>
 
-        
+
     <p class="signature-description">
         Understand your code, investigate complex failures,
         and engineer what comes next.
         One intelligent workspace for modern software teams.
     </p>
-    
 
-        
-    
-    
-    
+
+
+
+
+
     <div class="signature-actions">
             <a class="button button-primary signature-cta"
                href="/auth?mode=register" data-entry-action>
@@ -97,7 +140,7 @@
             </a>
         </div>
 
-        
+
 <div class="studio-trust">
     <span class="studio-trust-label">
         DESIGNED FOR MULTI-MODEL INTELLIGENCE
@@ -119,7 +162,7 @@
                  class="ollama-brand">
             Ollama
         </span>
-    
+
                 <span class="dm-provider-brand">
                     <img src="/assets/icons/openai.svg"
                          class="dm-brand-openai"
@@ -490,7 +533,7 @@
         </section>
     </main>
 
-    
+
 <section class="studio-final" id="studio-final">
     <div class="studio-final-grid" aria-hidden="true"></div>
 
